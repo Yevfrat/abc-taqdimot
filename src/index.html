@@ -1,0 +1,681 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Метод ABC: учет затрат по видам деятельности</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div id="aurora" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="mug-a" viewBox="0 0 120 120">
+    <path d="M42 20c-7-6 6-9-1-16M60 20c-7-6 6-9-1-16" stroke="#ffffff55" stroke-width="4" fill="none" stroke-linecap="round"/>
+    <path d="M84 48h6a16 16 0 0 1 0 32h-8" fill="none" stroke="#1fb88f" stroke-width="10" stroke-linecap="round"/>
+    <path d="M20 34h66v50a22 22 0 0 1-22 22H42a22 22 0 0 1-22-22z" fill="#2fe0b0"/>
+    <ellipse cx="53" cy="34" rx="33" ry="8" fill="#b9f8e5"/><ellipse cx="53" cy="34" rx="26" ry="5" fill="#5b3a29"/>
+  </symbol>
+  <symbol id="mug-b" viewBox="0 0 120 120">
+    <path d="M42 20c-7-6 6-9-1-16M60 20c-7-6 6-9-1-16" stroke="#ffffff55" stroke-width="4" fill="none" stroke-linecap="round"/>
+    <path d="M84 48h6a16 16 0 0 1 0 32h-8" fill="none" stroke="#e35c3c" stroke-width="10" stroke-linecap="round"/>
+    <path d="M20 34h66v50a22 22 0 0 1-22 22H42a22 22 0 0 1-22-22z" fill="#ff7d5c"/>
+    <ellipse cx="53" cy="34" rx="33" ry="8" fill="#ffd3c7"/><ellipse cx="53" cy="34" rx="26" ry="5" fill="#5b3a29"/>
+    <path d="M53 52l6 12 13 2-9.5 9 2.3 13L53 82l-11.8 6 2.3-13-9.5-9 13-2z" fill="#ffe58a"/>
+  </symbol>
+  <symbol id="i-gear" viewBox="0 0 48 48">
+    <g fill="currentColor">
+      <rect x="20" y="1" width="8" height="11" rx="2"/><rect x="20" y="36" width="8" height="11" rx="2"/>
+      <rect x="1" y="20" width="11" height="8" rx="2"/><rect x="36" y="20" width="11" height="8" rx="2"/>
+      <rect x="20" y="1" width="8" height="11" rx="2" transform="rotate(45 24 24)"/><rect x="20" y="36" width="8" height="11" rx="2" transform="rotate(45 24 24)"/>
+      <rect x="1" y="20" width="11" height="8" rx="2" transform="rotate(45 24 24)"/><rect x="36" y="20" width="11" height="8" rx="2" transform="rotate(45 24 24)"/>
+    </g>
+    <circle cx="24" cy="24" r="12" fill="none" stroke="currentColor" stroke-width="8"/>
+  </symbol>
+  <symbol id="i-lens" viewBox="0 0 48 48">
+    <circle cx="20" cy="20" r="13" fill="none" stroke="currentColor" stroke-width="6"/>
+    <path d="M30 30l12 12" stroke="currentColor" stroke-width="8" stroke-linecap="round"/>
+    <path d="M14 20l5 5 8-9" stroke="currentColor" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+  </symbol>
+  <symbol id="i-box" viewBox="0 0 48 48">
+    <path d="M24 4l18 9v22l-18 9-18-9V13zM6 13l18 9 18-9M24 22v22M15 8.500l18 9" fill="none" stroke="currentColor" stroke-width="4" stroke-linejoin="round"/>
+  </symbol>
+  <symbol id="i-direct" viewBox="0 0 48 48">
+    <path d="M5 24h34M27 11l14 13-14 13" fill="none" stroke="currentColor" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+  </symbol>
+  <symbol id="i-coins" viewBox="0 0 48 48">
+    <g fill="none" stroke="currentColor" stroke-width="4">
+      <ellipse cx="19" cy="14" rx="13" ry="6"/><path d="M6 14v9c0 3 6 6 13 6s13-3 13-6v-9M6 23v9c0 3 6 6 13 6 3 0 5-.4 7-1"/>
+      <circle cx="36" cy="34" r="9"/>
+    </g>
+  </symbol>
+  <symbol id="i-factory" viewBox="0 0 48 48">
+    <path d="M4 44V22l11 7v-7l11 7v-7l11 7V6h7v38zM11 36h5M22 36h5M33 36h5" fill="none" stroke="currentColor" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+  </symbol>
+  <symbol id="i-office" viewBox="0 0 48 48">
+    <path d="M10 44V6h28v38M4 44h40M17 13h4M27 13h4M17 21h4M27 21h4M17 29h4M27 29h4M21 44v-8h6v8" fill="none" stroke="currentColor" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+  </symbol>
+  <symbol id="i-truck" viewBox="0 0 48 48">
+    <path d="M3 11h26v24H3zM29 20h9l7 8v7H29" fill="none" stroke="currentColor" stroke-width="4" stroke-linejoin="round"/>
+    <circle cx="13" cy="37" r="5" fill="currentColor"/><circle cx="36" cy="37" r="5" fill="currentColor"/>
+  </symbol>
+</svg>
+
+<div id="stage">
+<div id="progress"><i></i></div>
+<div id="ghost" aria-hidden="true"></div>
+<div id="sweep" aria-hidden="true"></div>
+
+<section class="slide" id="s-title" data-part="Начало" data-title="Обложка">
+  <div class="title-wrap">
+    <div class="kicker pill in" style="--d:0">Управленческий учет</div>
+    <h1><span class="in" style="--d:1">Учет затрат</span><span class="in" style="--d:2">по видам</span><span class="in grad" style="--d:3">деятельности</span></h1>
+    <div class="subtitle in" style="--d:4">Метод <b>ABC</b> — Activity-Based Costing</div>
+    <div class="facts in" style="--d:5"><span>3D-экскурсия по цеху</span><span>расследование в пекарне</span><span>битва трех команд</span></div>
+    <div class="hint in" style="--d:7">Нажмите <kbd>→</kbd>, чтобы начать</div>
+  </div>
+  <div class="hero" aria-hidden="true">
+    <div class="orbit o1"></div><div class="orbit o2"></div>
+    <svg class="float f1"><use href="#mug-a"/></svg>
+    <svg class="float f2"><use href="#mug-b"/></svg>
+    <span class="coin c1">сум</span><span class="coin c2">сум</span><span class="coin c3">сум</span><span class="coin c4">сум</span><span class="coin c5">сум</span>
+  </div>
+</section>
+
+<section class="slide" id="s-plan" data-part="Начало">
+  <div class="head"><div class="kicker">Наш маршрут</div><h2>О чем будем говорить</h2></div>
+  <div class="roadmap">
+    <div class="road in tilt" style="--d:1;--c:var(--gold)"><em>01</em><svg class="ico"><use href="#i-coins"/></svg><b>Какие бывают расходы</b><p>прямые и накладные, 3D-экскурсия по цеху</p></div>
+    <div class="road in tilt" style="--d:3;--c:var(--pack)"><em>02</em><svg class="ico"><use href="#i-gear"/></svg><b>Метод ABC</b><p>идея, расчет на двух кружках и проводки по счетам</p></div>
+    <div class="road in tilt" style="--d:5;--c:var(--check)"><em>03</em><svg class="ico"><use href="#i-lens"/></svg><b>Решение директора</b><p>3D-весы: заказ принесет прибыль или убыток</p></div>
+    <div class="road in tilt" style="--d:7;--c:var(--b)"><em>04</em><svg class="ico"><use href="#i-box"/></svg><b>Битва трех команд</b><p>конструктор проводок, своя игра и расследование</p></div>
+  </div>
+</section>
+
+<section class="slide" id="s-puzzle" data-part="Дискуссия">
+  <div class="head"><div class="kicker">Дискуссия</div><h2>Сколько расходов на одну кружку?</h2></div>
+  <div class="puzzle">
+    <div class="card prod pa in tilt" style="--d:1">
+      <svg><use href="#mug-a"/></svg>
+      <h3>A · Обычная кружка</h3>
+      <ul><li><b>800</b> штук</li><li><b>2</b> наладки</li><li><b>20</b> проверок</li></ul>
+    </div>
+    <div class="card pool-card in" style="--d:3">
+      <svg class="ico"><use href="#i-coins"/></svg>
+      <div class="lbl">Общепроизводственные расходы (ОПР)</div>
+      <div class="huge count" data-to="10000000">0</div>
+      <div class="lbl">сум за месяц: наладка станков и контроль качества</div>
+    </div>
+    <div class="card prod pb in tilt" style="--d:2">
+      <svg><use href="#mug-b"/></svg>
+      <h3>B · Кружка на заказ</h3>
+      <ul><li><b>200</b> штук</li><li><b>8</b> наладок</li><li><b>60</b> проверок</li></ul>
+    </div>
+  </div>
+  <div class="votes in" style="--d:4">
+    <div class="vote" data-v="0"><span class="t">Поровну на каждую штуку</span><div class="who"><button data-team="0">1</button><button data-team="1">2</button><button data-team="2">3</button></div></div>
+    <div class="vote" data-v="1"><span class="t">На штуку A — больше</span><div class="who"><button data-team="0">1</button><button data-team="1">2</button><button data-team="2">3</button></div></div>
+    <div class="vote" data-v="2"><span class="t">На штуку B — больше</span><div class="who"><button data-team="0">1</button><button data-team="1">2</button><button data-team="2">3</button></div></div>
+    <div class="timer"><div id="timer-out">1:00</div><button class="btn small" id="timer-btn">Старт</button></div>
+  </div>
+  <div class="note">Каждая из трех команд выбирает вариант и объясняет почему. Нажмите номер команды под ее ответом.</div>
+</section>
+
+<section class="slide" id="s-iceberg" data-part="Расходы">
+  <div class="head"><div class="kicker">Часть 1 · Основа</div><h2>Прямые и накладные расходы</h2></div>
+  <div class="split">
+    <div class="defs">
+      <div class="def frag" data-step="1" style="--c:var(--a)">
+        <h3>Прямые расходы</h3>
+        <p>Их видно в самом изделии. Записываем на кружку сразу.</p>
+      </div>
+      <div class="def frag" data-step="2" style="--c:var(--setup)">
+        <h3>Накладные (косвенные) расходы</h3>
+        <p>Нужны всем изделиям вместе. Долю одной кружки не видно, поэтому такие расходы <b>распределяют</b>.</p>
+      </div>
+      <div class="plain frag" data-step="3"><b>Простыми словами:</b> глину в кружке можно взвесить, а свет в цехе — нельзя.</div>
+    </div>
+    <div class="berg">
+      <svg viewBox="0 0 800 620" preserveAspectRatio="none" aria-hidden="true">
+        <defs>
+          <linearGradient id="sea" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1c6f9e" stop-opacity=".55"/><stop offset="1" stop-color="#07182f" stop-opacity=".95"/></linearGradient>
+          <linearGradient id="ice" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#9fd8f5"/></linearGradient>
+        </defs>
+        <g class="icebody">
+          <path d="M300 205 352 96 392 138 440 52 512 205Z" fill="url(#ice)"/>
+          <path d="M440 52 458 130 512 205Z" fill="#bfe6fb"/>
+          <path d="M230 205H590L690 310 660 450 548 570 400 604 262 552 130 440 142 300Z" fill="#5fb7e6" opacity=".42"/>
+          <path d="M400 205 560 330 548 570 400 604 440 420Z" fill="#9fd8f5" opacity=".16"/>
+        </g>
+        <rect x="0" y="205" width="800" height="415" fill="url(#sea)"/>
+        <path class="wave" d="M-200 205q50-16 100 0t100 0 100 0 100 0 100 0 100 0 100 0 100 0 100 0 100 0 100 0 100 0v14H-200z" fill="#4cc9f0" opacity=".55"/>
+        <path class="wave w2" d="M-200 211q50 14 100 0t100 0 100 0 100 0 100 0 100 0 100 0 100 0 100 0 100 0 100 0 100 0v12H-200z" fill="#8fe0ff" opacity=".3"/>
+      </svg>
+      <div class="tags frag" data-step="1">
+        <span style="left:150px;top:62px;--i:0">Глина</span><span style="left:548px;top:56px;--i:1">Глазурь</span><span style="left:566px;top:136px;--i:2">Работа гончара</span>
+      </div>
+      <div class="tags under frag" data-step="2">
+        <span style="left:226px;top:262px;--i:0">Электричество цеха</span><span style="left:480px;top:268px;--i:1">Наладчик</span>
+        <span style="left:176px;top:348px;--i:2">Контролер качества</span><span style="left:446px;top:352px;--i:3">Износ станков</span>
+        <span style="left:250px;top:434px;--i:4">Аренда</span><span style="left:420px;top:442px;--i:5">Бухгалтерия</span>
+        <span style="left:300px;top:518px;--i:6">Реклама</span><span style="left:452px;top:522px;--i:7">Доставка</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="slide" id="s-tour" data-steps="6" data-part="Расходы">
+  <div class="head"><div class="kicker">3D-экскурсия по цеху</div><h2>Где кружка «набирает» расходы</h2></div>
+  <div class="split">
+    <div class="stops">
+      <button class="stop" data-n="1" style="--c:var(--a)"><em>1</em><div><b>Гончарный круг</b><span>прямые · 2010</span></div></button>
+      <button class="stop" data-n="2" style="--c:var(--setup)"><em>2</em><div><b>Печь обжига</b><span>накладные цеха · 2510</span></div></button>
+      <button class="stop" data-n="3" style="--c:var(--setup)"><em>3</em><div><b>Наладка станка</b><span>накладные цеха · 2510</span></div></button>
+      <button class="stop" data-n="4" style="--c:var(--setup)"><em>4</em><div><b>Контроль качества</b><span>накладные цеха · 2510</span></div></button>
+      <button class="stop" data-n="5" style="--c:var(--check)"><em>5</em><div><b>Офис</b><span>административные · 9420</span></div></button>
+      <button class="stop" data-n="6" style="--c:var(--pack)"><em>6</em><div><b>Доставка и продажа</b><span>по реализации · 9410</span></div></button>
+    </div>
+    <div class="view3d" id="v-tour">
+      <div class="drag-hint">Нажмите <kbd>→</kbd>: кружка поедет дальше</div>
+      <div class="stop-card" id="tour-card"></div>
+    </div>
+  </div>
+</section>
+
+<section class="slide" id="s-trad" data-part="Метод ABC">
+  <div class="head"><div class="kicker">Часть 2 · Сначала старый способ</div><h2>Традиционный метод: всем поровну</h2></div>
+  <div class="formula">
+    <div class="term frag" data-step="1"><div class="big">10 000 000</div><span>накладные расходы, сум</span></div>
+    <div class="op frag" data-step="1">÷</div>
+    <div class="term frag" data-step="1"><div class="big">1 000</div><span>всего кружек, шт.</span></div>
+    <div class="op frag" data-step="1">=</div>
+    <div class="term gold frag" data-step="1"><div class="big">10 000</div><span>на одну кружку, сум</span></div>
+  </div>
+  <div class="equal frag" data-step="2">
+    <figure><svg><use href="#mug-a"/></svg><figcaption>A: <b>10 000</b></figcaption></figure>
+    <div class="eq">=</div>
+    <figure><svg><use href="#mug-b"/></svg><figcaption>B: <b>10 000</b></figcaption></figure>
+  </div>
+  <div class="alarm frag" data-step="3">Для кружки B наладок в <b>4 раза больше</b>, а самих кружек в <b>4 раза меньше</b>. Это честно?</div>
+  <div class="note">Традиционный метод берет одну базу распределения: штуки, зарплату рабочих или машино-часы. Мы взяли штуки.</div>
+</section>
+
+<section class="slide" id="s-what" data-part="Метод ABC">
+  <div class="head"><div class="kicker">Идея метода</div><h2>Продукт платит за действия, которые он вызывает</h2></div>
+  <div class="letters">
+    <div class="letter in tilt" style="--d:1;--c:var(--setup)"><b>A</b><span>Activity</span><i>деятельность</i></div>
+    <div class="letter in tilt" style="--d:3;--c:var(--check)"><b>B</b><span>Based</span><i>на основе</i></div>
+    <div class="letter in tilt" style="--d:5;--c:var(--pack)"><b>C</b><span>Costing</span><i>расчет затрат</i></div>
+  </div>
+  <div class="flow frag" data-step="1">
+    <div class="node"><svg class="ico" style="color:var(--gold)"><use href="#i-coins"/></svg>Ресурсы</div>
+    <div class="pipe"></div>
+    <div class="node"><svg class="ico spin" style="color:var(--setup)"><use href="#i-gear"/></svg>Действия</div>
+    <div class="pipe"></div>
+    <div class="node"><svg class="pic"><use href="#mug-b"/></svg>Продукт</div>
+  </div>
+  <div class="plain wide frag" data-step="2"><b>Простыми словами:</b> кто больше заставляет цех работать, тот больше и платит.</div>
+  <div class="note">Метод популяризировали Роберт Каплан и Робин Купер в конце 1980-х.</div>
+</section>
+
+<section class="slide" id="s-concepts" data-steps="4" data-part="Метод ABC">
+  <div class="head"><div class="kicker">Словарь метода</div><h2>4 главных понятия</h2></div>
+  <div class="split">
+    <div class="concepts">
+      <button class="concept" data-n="1"><em>1</em><div><b>Деятельность</b><small>activity</small><p>Работа, которая тратит деньги: наладка, контроль</p></div></button>
+      <button class="concept" data-n="2"><em>2</em><div><b>Пул затрат</b><small>cost pool</small><p>«Копилка»: все расходы на одно действие</p></div></button>
+      <button class="concept" data-n="3"><em>3</em><div><b>Драйвер затрат</b><small>cost driver</small><p>«Счетчик»: сколько раз сделали действие</p></div></button>
+      <button class="concept" data-n="4"><em>4</em><div><b>Объект затрат</b><small>cost object</small><p>Кому считаем: кружка, услуга, клиент</p></div></button>
+    </div>
+    <div class="view3d" id="v-concepts"><div class="drag-hint">Потяните мышью, чтобы повернуть</div></div>
+  </div>
+</section>
+
+<section class="slide" id="s-solve" data-steps="5" data-part="Метод ABC">
+  <div class="head"><div class="kicker">Пример</div><h2>Решаем загадку по шагам</h2></div>
+  <div class="split solve">
+    <div class="calc-list">
+      <div class="line frag" data-step="1"><em>1</em><div><span>Накладные расходы</span><b>10 000 000</b></div></div>
+      <div class="line frag" data-step="2"><em>2</em><div><span>Два пула</span><b><i class="cs">наладка 6 000 000</i> · <i class="cc">контроль 4 000 000</i></b></div></div>
+      <div class="line frag" data-step="3"><em>3</em><div><span>Драйверы</span><b><i class="cs">10 наладок</i> · <i class="cc">80 проверок</i></b></div></div>
+      <div class="line frag" data-step="4"><em>4</em><div><span>Ставки</span><b class="cs">6 000 000 ÷ 10 = 600 000</b><b class="cc">4 000 000 ÷ 80 = 50 000</b></div></div>
+      <div class="line frag" data-step="5"><em>5</em><div><span>На продукты</span><b class="ca">A: 2 × 600 000 + 20 × 50 000 = 2 200 000</b><b class="cb">B: 8 × 600 000 + 60 × 50 000 = 7 800 000</b></div></div>
+    </div>
+    <div class="view3d" id="v-solve"><div class="legend">1 кубик = 200 000 сум</div></div>
+  </div>
+</section>
+
+<section class="slide" id="s-answer" data-steps="2" data-part="Метод ABC">
+  <div class="head"><div class="kicker">Ответ на загадку</div><h2>Расходы на одну кружку</h2></div>
+  <div class="toggle"><button class="btn" id="m-trad">Традиционный метод</button><button class="btn" id="m-abc">Метод ABC</button></div>
+  <div class="split answer">
+    <div class="view3d" id="v-answer"><div class="drag-hint">Потяните мышью, чтобы повернуть</div></div>
+    <div class="verdicts">
+      <div class="verdict va frag" data-step="1"><span>2 200 000 ÷ 800 шт.</span><div class="huge">2 750</div><span>A: было 10 000, стало <b>на 72,5% меньше</b></span></div>
+      <div class="verdict vb frag" data-step="1"><span>7 800 000 ÷ 200 шт.</span><div class="huge">39 000</div><span>B: было 10 000, стало <b>в 3,9 раза больше</b></span></div>
+      <div class="alarm frag" data-step="2">Кружки A «платили» <b>5 800 000 сум</b> за кружки B.</div>
+    </div>
+  </div>
+</section>
+
+<section class="slide" id="s-post" data-steps="9" data-part="Проводки">
+  <div class="head with-btn"><div><div class="kicker">Часть 2 · Тот же расчет в бухгалтерии</div><h2>Один месяц мастерской в проводках</h2></div><button class="btn small" id="post-all">Все счета и Т-счета →</button></div>
+  <div class="split post">
+    <div class="flowmap"><svg viewBox="0 0 960 592" id="post-svg" role="img" aria-label="Схема движения сумм по счетам"></svg></div>
+    <div class="card entry-card" id="post-card"></div>
+  </div>
+  <div class="strip" id="post-strip"></div>
+</section>
+
+<section class="slide" id="s-price" data-steps="1" data-part="Решение">
+  <div class="head"><div class="kicker">Часть 3 · Решение директора</div><h2>Клиент дает 45 000 за кружку B. Берем заказ?</h2></div>
+  <div class="split price">
+    <div class="pricing">
+      <label>Цена кружки B <output id="pr-out"></output><input type="range" id="pr-range" min="20000" max="80000" step="1000" value="45000"></label>
+      <div class="toggle"><button class="btn small" id="pr-trad">Как считали раньше</button><button class="btn small" id="pr-abc">По методу ABC</button></div>
+      <div class="bill">
+        <div><span>Прямые затраты</span><b class="ca">12 000</b></div>
+        <div><span>Накладные расходы</span><b class="cs" id="pr-over"></b></div>
+        <div class="sum"><span>Затраты на 1 кружку</span><b id="pr-cost"></b></div>
+      </div>
+      <div class="outcome" id="pr-box"><span id="pr-word"></span><b id="pr-unit"></b><small id="pr-month"></small></div>
+      <div class="plain frag" data-step="1"><b>Ниже 51 000 — убыток.</b> Старый расчет обещал прибыль уже с 22 000.</div>
+    </div>
+    <div class="view3d" id="v-price"><div class="drag-hint">Чаша опускается там, где денег больше</div></div>
+  </div>
+</section>
+
+<section class="slide" id="s-pros" data-part="Выводы">
+  <div class="head"><div class="kicker">Взвешиваем</div><h2>Плюсы и минусы метода</h2></div>
+  <div class="pros">
+    <div class="card plus">
+      <h3>Плюсы</h3>
+      <p class="in" style="--d:1">Себестоимость точнее<small>каждый продукт платит за свою работу</small></p>
+      <p class="in" style="--d:2">Видно дорогие действия<small>понятно, что стоит улучшать</small></p>
+      <p class="in" style="--d:3">Цены и решения обоснованы<small>не продаем в убыток, сами того не зная</small></p>
+    </div>
+    <div class="card minus">
+      <h3>Минусы</h3>
+      <p class="in" style="--d:4">Сбор данных стоит денег<small>нужно считать наладки, проверки, заказы</small></p>
+      <p class="in" style="--d:5">Система сложнее<small>сотрудников надо обучить</small></p>
+      <p class="in" style="--d:6">Часть расходов делят условно<small>например, зарплату директора</small></p>
+    </div>
+  </div>
+  <div class="when frag" data-step="1">
+    <span>Когда метод нужен:</span>
+    <b>накладные расходы большие</b><b>продукты очень разные</b><b>партии разного размера</b>
+  </div>
+</section>
+
+<section class="slide" id="s-final" data-part="Выводы">
+  <div class="head"><div class="kicker">Выводы</div><h2>Главное в трех строках</h2></div>
+  <div class="three">
+    <div class="in" style="--d:1"><em>1</em><span>Накладные расходы вызывают <b>действия</b>, а не штуки.</span></div>
+    <div class="in" style="--d:3"><em>2</em><span><b>Драйвер</b> показывает, кто сколько действий «заказал».</span></div>
+    <div class="in" style="--d:5"><em>3</em><span>Точная себестоимость — <b>верная цена</b> и решение.</span></div>
+  </div>
+  <div class="question frag" data-step="1">А какой расход у вас сегодня делят «поровну»?</div>
+</section>
+
+<section class="slide" id="s-game" data-part="Игра" data-title="Битва трех команд">
+  <div class="scoreboard" id="g-board"></div>
+
+  <div class="g-screen on" id="g-intro">
+    <div class="kicker pill">Часть 4 · Турнир</div>
+    <h2 class="giant grad">Битва трех команд</h2>
+    <div class="teams">
+      <label style="--c:var(--a)">Команда 1<input id="t0" value="Гончары" maxlength="16"></label>
+      <label style="--c:var(--b)">Команда 2<input id="t1" value="Наладчики" maxlength="16"></label>
+      <label style="--c:var(--check)">Команда 3<input id="t2" value="Контролеры" maxlength="16"></label>
+    </div>
+    <div class="setup-row">
+      <div class="lengths" id="g-lengths"><button class="btn small on" data-len="short">Короткая игра · около 12 минут</button><button class="btn small" data-len="long">Полная игра · около 18 минут</button></div>
+      <div class="lengths" id="g-first"><span>Раунд 1:</span><button class="btn small on" data-first="build">проводки</button><button class="btn small" data-first="belt">конвейер</button></div>
+    </div>
+    <div class="rounds">
+      <button class="round tilt" data-round="1"><em>Раунд 1</em><b id="t-r1">Конструктор проводок</b><span id="d-r1"></span></button>
+      <button class="round tilt" data-round="2"><em>Раунд 2</em><b>Своя игра</b><span id="d-r2"></span></button>
+      <button class="round tilt" data-round="3"><em>Финал · расследование</em><b>Дело о пропавшей прибыли</b><span>пекарня, три продукта и один из них съедает деньги</span></button>
+    </div>
+    <button class="btn primary big" id="g-start">Начать турнир</button>
+    <div class="small-note">Можно начать с любого раунда: нажмите на его карточку.</div>
+  </div>
+
+  <div class="g-screen" id="g-ready">
+    <div class="kicker pill" id="rd-kicker"></div>
+    <h2 class="giant" id="rd-title"></h2>
+    <p class="lead" id="rd-text"></p>
+    <button class="btn primary big" id="rd-go"></button>
+  </div>
+
+  <div class="g-screen" id="g-play">
+    <div class="hud">
+      <div><span id="h-team"></span><b id="h-score">0</b></div>
+      <div class="clock"><b id="h-time">40</b><i><u id="h-bar"></u></i></div>
+      <div><span>серия</span><b id="h-combo">0</b></div>
+    </div>
+    <div class="belt" id="belt"><div class="belt-run"></div><div class="crate" id="crate"></div></div>
+    <div class="feedback" id="g-fb"></div>
+    <div class="gbins" id="gbins">
+      <button data-bin="0" data-name="Прямые затраты" style="--c:var(--a)"><kbd>1</kbd><svg><use href="#i-direct"/></svg>Прямые затраты<small>2010</small></button>
+      <button data-bin="1" data-name="Общепроизводственные" style="--c:var(--setup)"><kbd>2</kbd><svg><use href="#i-factory"/></svg>Общепроизводственные<small>2510</small></button>
+      <button data-bin="2" data-name="Административные" style="--c:var(--check)"><kbd>3</kbd><svg><use href="#i-office"/></svg>Административные<small>9420</small></button>
+      <button data-bin="3" data-name="По реализации" style="--c:var(--pack)"><kbd>4</kbd><svg><use href="#i-truck"/></svg>По реализации<small>9410</small></button>
+    </div>
+  </div>
+
+  <div class="g-screen" id="g-build">
+    <div class="hud">
+      <div><span id="bh-team"></span><b id="bh-score">0</b></div>
+      <div class="clock"><b id="bh-time">40</b><i><u id="bh-bar"></u></i></div>
+      <div><span>серия</span><b id="bh-combo">0</b></div>
+    </div>
+    <div class="task" id="bd-task"></div>
+    <div class="tboard">
+      <button class="slot dt" data-slot="0" type="button"><em>Дт — куда</em><span></span></button>
+      <div class="tarrow" aria-hidden="true">⟵</div>
+      <button class="slot kt" data-slot="1" type="button"><em>Кт — откуда</em><span></span></button>
+    </div>
+    <div class="bd-line"><div class="feedback" id="bd-fb"></div><button class="btn small" id="bd-skip" type="button">Пропустить</button></div>
+    <div class="tray" id="bd-tray"></div>
+  </div>
+
+  <div class="g-screen" id="g-quiz">
+    <div class="turn" id="qz-turn"></div>
+    <div class="jeopardy" id="qz-grid"></div>
+    <button class="btn small" id="qz-final">Перейти к финалу</button>
+  </div>
+
+  <div class="g-screen" id="g-question">
+    <div class="qhead"><span class="kicker pill" id="qs-cat"></span><span class="qtimer" id="qs-time"></span></div>
+    <div class="qtext" id="qs-text"></div>
+    <div class="options" id="qs-options"></div>
+    <div class="answers-row" id="qs-teams"></div>
+    <div class="why" id="qs-why"></div>
+    <button class="btn primary big" id="qs-btn">Показать ответ</button>
+  </div>
+
+  <div class="g-screen" id="g-wager">
+    <div class="kicker pill">Финал · Дело о пропавшей прибыли</div>
+    <h2>Насколько вы уверены в себе?</h2>
+    <p class="lead">Нужно найти продукт, который съедает деньги пекарни. Нашли — ставка прибавится, ошиблись — отнимется.</p>
+    <div class="wagers" id="wg-teams"></div>
+    <button class="btn primary big" id="wg-go">Открыть дело</button>
+  </div>
+
+  <div class="g-screen" id="g-case">
+    <div class="qhead"><span class="kicker pill">Дело о пропавшей прибыли</span><span class="qtimer" id="cs-time"></span></div>
+    <div class="story">Хозяин пекарни уверен: <b>торты на заказ</b> — самый выгодный продукт, ведь по старому расчету (накладные — половина прямых затрат) каждый приносит 60 000. Но денег меньше, чем ждали. Посчитайте накладные по ABC.</div>
+    <table class="evidence">
+      <thead><tr><th>За месяц</th><th>Выпуск, шт.</th><th>Цена</th><th>Прямые на 1 шт.</th><th>Часы печи</th><th>Переналадки</th><th>Заказы</th><th>Прибыль по старому расчету</th></tr></thead>
+      <tbody>
+        <tr><td>Лепешки</td><td>8 000</td><td>4 000</td><td>2 000</td><td class="cs">150</td><td class="cc">10</td><td class="ca">4</td><td>8 000 000</td></tr>
+        <tr><td>Самса</td><td>3 000</td><td>8 000</td><td>4 000</td><td class="cs">90</td><td class="cc">10</td><td class="ca">16</td><td>6 000 000</td></tr>
+        <tr><td>Торты на заказ</td><td>100</td><td>150 000</td><td>60 000</td><td class="cs">60</td><td class="cc">80</td><td class="ca">100</td><td>6 000 000</td></tr>
+      </tbody>
+    </table>
+    <div class="clues">
+      <div style="--c:var(--setup)"><span>Пул «Печь»: газ, свет, износ</span><b>6 000 000</b><small>на 300 часов</small></div>
+      <div style="--c:var(--check)"><span>Пул «Переналадки»: смена рецепта, мойка</span><b>5 000 000</b><small>на 100 переналадок</small></div>
+      <div style="--c:var(--a)"><span>Пул «Заказы»: эскизы, согласование</span><b>6 000 000</b><small>на 120 заказов</small></div>
+    </div>
+    <div class="decisions"><span><b>А</b> — закрыть этот продукт</span><span><b>Б</b> — поднять цену и упростить работу</span><span><b>В</b> — ничего не менять</span></div>
+    <div class="answers-row" id="cs-teams"></div>
+    <button class="btn primary big" id="cs-btn">Раскрыть дело</button>
+  </div>
+
+  <div class="g-screen" id="g-reveal">
+    <div class="kicker pill">Дело раскрыто</div>
+    <h2>Деньги съедают <span class="cb">торты на заказ</span></h2>
+    <div class="reveal">
+      <div class="profit">
+        <div class="key"><span class="old">по старому расчету</span><span class="new">по ABC</span><small>прибыль за месяц, млн сум</small></div>
+        <div class="plot">
+          <div class="group"><i class="bar old" style="--v:8"><b>8,0</b></i><i class="bar new" style="--v:12.3"><b>12,3</b></i><em>Лепешки</em></div>
+          <div class="group"><i class="bar old" style="--v:6"><b>6,0</b></i><i class="bar new" style="--v:8.9"><b>8,9</b></i><em>Самса</em></div>
+          <div class="group"><i class="bar old" style="--v:6"><b>6,0</b></i><i class="bar new minus" style="--v:1.2"><b>−1,2</b></i><em>Торты</em></div>
+        </div>
+      </div>
+      <div class="proof">
+        <h3>Накладные тортов по ABC</h3>
+        <div><span class="cs">печь: 60 ч × 20 000</span><b>1 200 000</b></div>
+        <div><span class="cc">переналадки: 80 × 50 000</span><b>4 000 000</b></div>
+        <div><span class="ca">заказы: 100 × 50 000</span><b>5 000 000</b></div>
+        <div class="sum"><span>всего накладных</span><b>10 200 000</b></div>
+        <div class="sum"><span>15 000 000 − 6 000 000 − 10 200 000</span><b class="cb">−1 200 000</b></div>
+        <p>С каждого торта <b class="cb">−12 000</b>. Без убытка — цена от <b class="gold">162 000</b>.</p>
+      </div>
+    </div>
+    <div class="plain verdict-line"><b>Лучшее решение — Б.</b> Поднять цену и сделать меньше переналадок и согласований (готовые эскизы). Закрывать сразу опасно: часть расходов печи останется и ляжет на лепешки и самсу. Общая прибыль та же — 20 млн, но теперь видно, где ее теряют.</div>
+    <div class="answers-row" id="rv-teams"></div>
+    <button class="btn primary big" id="rv-btn">Узнать победителя</button>
+  </div>
+
+  <div class="g-screen" id="g-end">
+    <div class="kicker pill">Итог турнира</div>
+    <h2 class="giant grad" id="e-win"></h2>
+    <div class="podium" id="e-podium"></div>
+    <button class="btn primary big" id="g-again">Сыграть еще раз</button>
+  </div>
+
+  <button class="btn small" id="g-sound" type="button">Звук: вкл.</button>
+</section>
+
+<section class="slide" id="s-kinds" data-part="Запас" data-reserve>
+  <div class="head"><div class="kicker">Накладные расходы</div><h2>Три вида: цех, офис, продажи</h2></div>
+  <div class="kinds">
+    <div class="kind in tilt" style="--d:1;--c:var(--setup)">
+      <div class="art"><svg><use href="#i-factory"/></svg><i class="smoke"></i><i class="smoke s2"></i><i class="smoke s3"></i></div>
+      <h3>Общепроизводственные</h3><div class="acc">счет 2510</div>
+      <ul><li>наладка и ремонт станков</li><li>свет и отопление цеха</li><li>начальник цеха, контролер</li></ul>
+      <div class="tag yes">входят в себестоимость продукции</div>
+    </div>
+    <div class="kind in tilt" style="--d:3;--c:var(--check)">
+      <div class="art"><svg><use href="#i-office"/></svg></div>
+      <h3>Административные</h3><div class="acc">счет 9420</div>
+      <ul><li>директор и бухгалтерия</li><li>аренда и интернет офиса</li><li>аудит, канцтовары</li></ul>
+      <div class="tag no">расходы периода: сразу уменьшают прибыль</div>
+    </div>
+    <div class="kind in tilt" style="--d:5;--c:var(--pack)">
+      <div class="art drive"><svg><use href="#i-truck"/></svg></div>
+      <h3>По реализации</h3><div class="acc">счет 9410</div>
+      <ul><li>реклама и выставки</li><li>доставка покупателю</li><li>продавцы, торговая точка</li></ul>
+      <div class="tag no">расходы периода: сразу уменьшают прибыль</div>
+    </div>
+  </div>
+  <div class="plain wide frag" data-step="1"><b>Метод ABC</b> чаще всего начинают с расходов цеха. В управленческом учете им можно распределить и расходы офиса и продаж, чтобы увидеть полную стоимость клиента.</div>
+</section>
+
+<section class="slide" id="s-fixed" data-part="Запас" data-reserve>
+  <div class="head"><div class="kicker">Еще одно деление</div><h2>Постоянные и переменные расходы</h2></div>
+  <div class="split">
+    <div class="fv">
+      <label>Выпуск за месяц <output id="fv-q"></output><input type="range" id="fv-range" min="200" max="2000" step="100" value="1000"></label>
+      <div class="fvcard" style="--c:var(--setup)"><b>Постоянные: аренда</b><p>не зависят от выпуска</p><div class="row"><span>всего <i>6 000 000</i></span><span>на 1 шт. <i id="fv-fix"></i></span></div></div>
+      <div class="fvcard" style="--c:var(--direct)"><b>Переменные: глина</b><p>растут вместе с выпуском</p><div class="row"><span>всего <i id="fv-var"></i></span><span>на 1 шт. <i>3 000</i></span></div></div>
+      <div class="plain"><b>Простыми словами:</b> чем больше кружек, тем меньше аренды «сидит» в каждой.</div>
+    </div>
+    <div class="chart">
+      <div class="chart-key"><span style="--c:#fff">всего на 1 шт.</span><span style="--c:var(--setup)">постоянные на 1 шт.</span><span style="--c:var(--direct)">переменные на 1 шт.</span></div>
+      <svg id="fv-svg" viewBox="0 0 860 520" aria-label="График расходов на одну штуку"></svg>
+    </div>
+  </div>
+  <div class="note">Накладные расходы бывают и постоянными (аренда), и переменными (электричество станков).</div>
+</section>
+
+<section class="slide" id="s-accounts" data-part="Запас" data-reserve>
+  <div class="head"><div class="kicker">План счетов Узбекистана · НСБУ № 21</div><h2>Счета, которые мы используем</h2></div>
+  <div class="split">
+    <div class="ta-list" id="ta-list"></div>
+    <div class="card ta-view" id="ta-view"></div>
+  </div>
+  <div class="note">Нажмите на счет. Цифры — из примера «Один месяц мастерской». Дт — дебет, Кт — кредит.</div>
+</section>
+
+<section class="slide" id="s-steps" data-part="Запас" data-reserve>
+  <div class="head"><div class="kicker">Алгоритм</div><h2>5 шагов расчета</h2></div>
+  <div class="steps5">
+    <div class="st frag" data-step="1"><em>1</em><svg class="ico spin"><use href="#i-gear"/></svg><b>Найти действия</b><p>что делает цех</p><code>наладка, контроль</code></div>
+    <div class="st frag" data-step="2"><em>2</em><svg class="ico"><use href="#i-coins"/></svg><b>Собрать пулы</b><p>сколько денег на каждое</p><code>6 000 000</code></div>
+    <div class="st frag" data-step="3"><em>3</em><svg class="ico"><use href="#i-lens"/></svg><b>Выбрать драйвер</b><p>что вызывает расход</p><code>10 наладок</code></div>
+    <div class="st frag" data-step="4"><em>4</em><div class="sym">÷</div><b>Найти ставку</b><p>пул ÷ число драйверов</p><code>600 000</code></div>
+    <div class="st frag" data-step="5"><em>5</em><svg class="pic"><use href="#mug-b"/></svg><b>Отнести на продукт</b><p>ставка × его драйверы</p><code>8 × 600 000</code></div>
+  </div>
+</section>
+
+<section class="slide" id="s-calc" data-part="Запас" data-reserve>
+  <div class="head"><div class="kicker">3D-симулятор</div><h2>А что, если изменить условия?</h2></div>
+  <div class="split calc">
+    <div class="controls">
+      <label>Наладки для B <output id="o-sb"></output><input type="range" id="r-sb" min="0" max="10" step="1" value="8"></label>
+      <label>Проверки для B <output id="o-cb"></output><input type="range" id="r-cb" min="0" max="80" step="1" value="60"></label>
+      <label>Выпуск кружек B <output id="o-qb"></output><input type="range" id="r-qb" min="50" max="900" step="50" value="200"></label>
+      <label>Пул наладки <output id="o-sp"></output><input type="range" id="r-sp" min="2" max="12" step="1" value="6"></label>
+      <div class="rates" id="calc-rates"></div>
+      <button class="btn small" id="calc-reset">Вернуть как в загадке</button>
+    </div>
+    <div class="view3d" id="v-calc"></div>
+    <div class="results">
+      <div class="res va"><span>A · на 1 кружку</span><div class="num" id="res-a"></div><small id="res-a2"></small></div>
+      <div class="res vb"><span>B · на 1 кружку</span><div class="num" id="res-b"></div><small id="res-b2"></small></div>
+      <div class="res"><span>Традиционно · всем</span><div class="num gold" id="res-t"></div><small id="res-t2"></small></div>
+    </div>
+  </div>
+</section>
+
+<section class="slide" id="s-ex1" data-part="Запас" data-reserve>
+  <div class="head"><div class="kicker">Упражнение 1</div><h2>Разложите затраты по пулам</h2></div>
+  <div class="ex-bar"><span>Перетащите карточку в пул. Можно и так: нажать на карточку, потом на пул.</span><span class="score" id="ex1-score"></span><button class="btn small" id="ex1-reset">Заново</button></div>
+  <div class="cards-pool" id="ex1-cards"></div>
+  <div class="bins3" id="ex1-bins">
+    <div class="bin" data-bin="0" style="--c:var(--setup)"><h3><svg><use href="#i-gear"/></svg>Наладка</h3><div class="drop"></div></div>
+    <div class="bin" data-bin="1" style="--c:var(--check)"><h3><svg><use href="#i-lens"/></svg>Контроль качества</h3><div class="drop"></div></div>
+    <div class="bin" data-bin="2" style="--c:var(--pack)"><h3><svg><use href="#i-box"/></svg>Упаковка</h3><div class="drop"></div></div>
+  </div>
+  <div class="note">ОТК — отдел технического контроля.</div>
+</section>
+
+<section class="slide" id="s-ex2" data-part="Запас" data-reserve>
+  <div class="head"><div class="kicker">Упражнение 2</div><h2>Найдите пару: действие и драйвер</h2></div>
+  <div class="ex-bar"><span>Нажмите на действие, затем на подходящий драйвер.</span><span class="score" id="ex2-score"></span><button class="btn small" id="ex2-reset">Заново</button></div>
+  <div class="pairs"><div class="col" id="ex2-left"></div><div class="col" id="ex2-right"></div></div>
+</section>
+
+<section class="slide" id="s-ex3" data-part="Запас" data-reserve>
+  <div class="head"><div class="kicker">Упражнение 3</div><h2>Посчитайте сами</h2></div>
+  <div class="ex3">
+    <div class="card given">
+      <h3>Дано</h3>
+      <table>
+        <tr class="cs"><td>Пул наладки</td><td id="g-sp"></td></tr>
+        <tr class="cs"><td>Всего наладок · из них для B</td><td id="g-sn"></td></tr>
+        <tr class="cc"><td>Пул контроля</td><td id="g-cp"></td></tr>
+        <tr class="cc"><td>Всего проверок · из них для B</td><td id="g-cn"></td></tr>
+        <tr class="cb"><td>Выпуск B, шт.</td><td id="g-q"></td></tr>
+      </table>
+      <button class="btn small" id="ex3-new">Новые числа</button>
+    </div>
+    <form class="card answers" id="ex3-form" autocomplete="off">
+      <div class="q"><label for="a0">1. Ставка за одну наладку</label><input id="a0" inputmode="numeric"><em></em><p></p></div>
+      <div class="q"><label for="a1">2. Ставка за одну проверку</label><input id="a1" inputmode="numeric"><em></em><p></p></div>
+      <div class="q"><label for="a2">3. Накладные на всю партию B</label><input id="a2" inputmode="numeric"><em></em><p></p></div>
+      <div class="q"><label for="a3">4. Накладные на 1 штуку B</label><input id="a3" inputmode="numeric"><em></em><p></p></div>
+      <div class="row"><button class="btn primary" type="submit">Проверить</button><button class="btn small" type="button" id="ex3-show">Показать решение</button><span id="ex3-msg"></span></div>
+    </form>
+  </div>
+</section>
+
+<section class="slide" id="s-practice" data-part="Запас" data-reserve>
+  <div class="head"><div class="kicker">На практике</div><h2>Программа и частая путаница</h2></div>
+  <div class="practice">
+    <div class="card in" style="--d:1">
+      <h3>1С:Бухгалтерия</h3>
+      <p>Готового режима ABC обычно нет: косвенные расходы делятся по выбранной базе.</p>
+      <p>Где делают полный ABC:</p>
+      <div class="chips"><span>Excel</span><span>ERP-система</span><span>доработка 1С</span></div>
+      <small>ERP — Enterprise Resource Planning, система управления ресурсами предприятия. Проверьте свою конфигурацию.</small>
+    </div>
+    <div class="card in" style="--d:2">
+      <h3>Не путайте!</h3>
+      <p><b class="gold">ABC-учет</b> — как распределить затраты.</p>
+      <p><b class="gold">ABC-анализ</b> — группы товаров по вкладу в выручку:</p>
+      <div class="pareto">
+        <div style="--k:1;--c:var(--a)"><i></i><b>A</b><span>≈ 80%</span></div>
+        <div style="--k:.19;--c:var(--setup)"><i></i><b>B</b><span>≈ 15%</span></div>
+        <div style="--k:.065;--c:var(--b)"><i></i><b>C</b><span>≈ 5%</span></div>
+      </div>
+    </div>
+  </div>
+  <div class="note">В финансовой отчетности расходы на продажи и управление не включают в себестоимость запасов.</div>
+</section>
+
+<section class="slide" id="s-faq" data-part="Запас" data-reserve>
+  <div class="head"><div class="kicker">Если спросят</div><h2>Частые вопросы: нажмите на карточку</h2></div>
+  <div class="faq">
+    <button class="flip"><span class="front"><em>?</em>Накладные и косвенные расходы — это одно и то же?</span><span class="back">На практике да. Это расходы, которые нельзя прямо отнести на одно изделие: цеха, офиса, продаж.</span></button>
+    <button class="flip"><span class="front"><em>?</em>Чем затраты отличаются от расходов?</span><span class="back">Затраты — потраченные ресурсы, они могут «лежать» в продукции на складе. Расходом они становятся, когда уменьшают прибыль.</span></button>
+    <button class="flip"><span class="front"><em>?</em>Входят ли расходы офиса в себестоимость?</span><span class="back">В бухгалтерском учете нет: это расходы периода, счет 9420. Для анализа в ABC их можно распределить.</span></button>
+    <button class="flip"><span class="front"><em>?</em>По какой базе распределяют счет 2510?</span><span class="back">По базе из учетной политики: зарплата, машино-часы, материалы. ABC берет несколько драйверов вместо одной базы.</span></button>
+    <button class="flip"><span class="front"><em>?</em>Подходит ли ABC для услуг?</span><span class="back">Да: банк, клиника, доставка. Объектом затрат будет услуга или клиент.</span></button>
+    <button class="flip"><span class="front"><em>?</em>Когда ABC не нужен?</span><span class="back">Когда продукт один или накладных мало: труд на сбор данных не окупится.</span></button>
+    <button class="flip"><span class="front"><em>?</em>ABC заменяет бухгалтерский учет?</span><span class="back">Нет. Это инструмент управленческого учета. Бухгалтерию ведут по стандартам и учетной политике.</span></button>
+    <button class="flip"><span class="front"><em>?</em>Что такое драйвер совсем просто?</span><span class="back">Счетчик работы: сколько раз сделали действие. Наладки, проверки, заказы, звонки.</span></button>
+  </div>
+</section>
+
+<nav id="nav">
+  <button id="n-back" type="button">↩ К докладу</button>
+  <span id="n-part"></span>
+  <button id="n-clock" type="button" title="Время доклада. Нажмите, чтобы обнулить">0:00</button>
+  <button id="n-menu" type="button">Слайды</button>
+  <button id="n-gloss" type="button">Словарь</button>
+  <button id="n-full" type="button">Во весь экран</button>
+  <span id="n-count"></span>
+  <button id="n-prev" type="button" aria-label="Назад">←</button>
+  <button id="n-next" type="button" aria-label="Вперед">→</button>
+</nav>
+
+<div id="menu">
+  <div class="card">
+    <h3>Основной доклад</h3>
+    <div class="menu-grid" id="menu-main"></div>
+    <h3>Запасные слайды — если спросят</h3>
+    <div class="menu-grid" id="menu-reserve"></div>
+    <button class="btn small" id="menu-close" type="button">Закрыть</button>
+  </div>
+</div>
+
+<div id="gloss">
+  <div class="card">
+    <h3>Словарь сокращений и терминов</h3>
+    <dl>
+      <dt>ABC</dt><dd>Activity-Based Costing — учет затрат по видам деятельности</dd>
+      <dt>Прямые расходы</dt><dd>видны в самом изделии: материалы, сдельная оплата</dd>
+      <dt>Накладные (косвенные)</dt><dd>нужны всем изделиям вместе, поэтому их распределяют</dd>
+      <dt>ОПР</dt><dd>общепроизводственные расходы, расходы цеха (счет 2510)</dd>
+      <dt>Расходы периода</dt><dd>административные, по реализации и прочие операционные</dd>
+      <dt>Постоянные / переменные</dt><dd>не зависят от выпуска / растут вместе с выпуском</dd>
+      <dt>Пул затрат</dt><dd>cost pool — все расходы на одно действие</dd>
+      <dt>Драйвер затрат</dt><dd>cost driver — то, что вызывает расход</dd>
+      <dt>Объект затрат</dt><dd>cost object — то, себестоимость чего считают</dd>
+      <dt>НСБУ</dt><dd>национальный стандарт бухгалтерского учета</dd>
+      <dt>Дт / Кт</dt><dd>дебет / кредит</dd>
+      <dt>ОТК</dt><dd>отдел технического контроля</dd>
+      <dt>ERP</dt><dd>Enterprise Resource Planning — система управления ресурсами предприятия</dd>
+    </dl>
+    <button class="btn" id="gloss-close" type="button">Закрыть</button>
+  </div>
+</div>
+</div>
+
+<script src="../vendor/three/three.min.js"></script>
+<script src="core.js"></script>
+<script src="scenes.js"></script>
+<script src="mashq.js"></script>
+<script src="xarajat.js"></script>
+<script src="provodka.js"></script>
+<script src="oyin.js"></script>
+<script>Deck.start();</script>
+</body>
+</html>
